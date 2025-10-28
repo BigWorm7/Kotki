@@ -6,14 +6,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#00796B"
+    >
 
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Galeria"
-        android:textAlignment="center"/>
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:background="#004C40"/>
 
 
 
@@ -33,7 +37,8 @@
             android:id="@+id/button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Prev" />
+            android:text="Prev"
+            android:backgroundTint="#004C40"/>
 
         <TextView
             android:id="@+id/textView"
@@ -46,7 +51,8 @@
             android:id="@+id/button2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Next" />
+            android:text="Next"
+            android:backgroundTint="#004C40"/>
 
 
 
@@ -79,10 +85,20 @@
             android:text="Tło niebieskie?" />
 
     <TextView
+        android:id="@+id/textView2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1" />
+
+    <TextView
         android:id="@+id/textView6"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Autor: JA" />
+        android:text="Autor: JA"
+        android:background="#004C40"
+        android:textColor="@color/black"
+
+        />
 
 
 </LinearLayout>
