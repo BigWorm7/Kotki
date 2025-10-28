@@ -3,9 +3,12 @@ package com.pt2.yomama;
 import android.graphics.Color;
 import android.media.Image;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
@@ -28,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     Button next;
     Button prev;
     ImageView current;
+    EditText et;
     int x = 0;
 
 
@@ -43,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
         prev = findViewById(R.id.button);
         next = findViewById(R.id.button2);
         current = findViewById(R.id.imageView);
+        et = findViewById(R.id.editTextText);
         ArrayList<Integer>zdj = new ArrayList<>();
         zdj.add(R.drawable.kot1);
         zdj.add(R.drawable.kot2);
@@ -65,28 +70,50 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(x!=3){
-                    current.setImageResource(zdj.get(x+1));
                     x+=1;
                 }else{
-                    current.setImageResource(zdj.get(0));
                     x=0;
                 }
-
+                current.setImageResource(zdj.get(x));
             }
         });
         prev.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 if(x!=0){
-                    current.setImageResource(zdj.get(x-1));
                     x-=1;
                 }else{
-                    current.setImageResource(zdj.get(3));
                     x=3;
                 }
-
+                current.setImageResource(zdj.get(x));
             }
         });
 
+
+        et.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                String cos = et.getText().toString();
+                if(cos.equals("")){
+
+                }else{
+                    int cos2 = Integer.parseInt(cos);
+                    if(cos2<5 && cos2>0){
+                        current.setImageResource(zdj.get(cos2-1));
+                    }
+                }
+            }
+        });
     }
 }
